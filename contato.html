@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido de Amostras</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div id="cabecalho">
+        <h1>Café Arábica vs. Café Tradicional</h1>
+        <div class="menu">
+            <a href="index.html">Início</a>
+            <a href="diferencas.html">Comparativo</a>
+            <a href="contato.html" class="ativo">Pedido de Amostras</a>
+        </div>
+    </div>
+
+    <!-- Espaço para Banner de Contato -->
+    <div class="banner-topo">
+        <img src="images\7.png" alt="Banner Contato" class="img-banner">
+    </div>
+
+    <div id="conteudo">
+        <h2>Pedido de Amostras ou Dúvidas</h2>
+        <p id="aviso_contato">Preencha o formulário abaixo para pedir uma amostra de café recém-torrado ou enviar sua dúvida.</p>
+
+        <form method="POST" class="formulario" id="form-contato">
+            <fieldset>
+                <legend>Dados do Visitante</legend>
+                <div class="linha-form">
+                    <div class="grupo_formulario">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: João da Silva">
+                        <span class="mensagem-erro" id="erro-nome"></span>
+                    </div>
+                    <div class="grupo_formulario">
+                        <label for="email">E-mail de Contato:</label>
+                        <input type="email" id="email" name="email" placeholder="Ex: joao@email.com">
+                        <span class="mensagem-erro" id="erro-email"></span>
+                    </div>
+                </div>
+                
+                <div class="linha-form mt-15">
+                    <div class="grupo_formulario">
+                        <label for="telefone">Telefone (WhatsApp):</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" maxlength="15">
+                        <span class="mensagem-erro" id="erro-telefone"></span>
+                    </div>
+                    <div class="grupo_formulario">
+                        <label for="preparo">Método de preparo preferido:</label>
+                        <select id="preparo" name="preparo">
+                            <option value="">Selecione uma opção...</option>
+                            <option value="filtro">Filtro de Papel</option>
+                            <option value="expresso">Máquina Expresso</option>
+                            <option value="prensa">Prensa Francesa</option>
+                            <option value="capsula">Máquina de Cápsulas</option>
+                            <option value="outro">Outro método</option>
+                        </select>
+                        <span class="mensagem-erro" id="erro-preparo"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Escolha do Grão</legend>
+                <div class="opcoes-radio">
+                    <label class="radio-label">
+                        <input type="radio" name="grao" value="arabica"> 
+                        <span class="custom-radio"></span> Café Arábica (Suave)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="grao" value="tradicional"> 
+                        <span class="custom-radio"></span> Café Tradicional (Intenso)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="grao" value="ambos"> 
+                        <span class="custom-radio"></span> Quero comparar os dois
+                    </label>
+                    <span class="mensagem-erro" id="erro-grao">Selecione uma opção de grão.</span>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Mensagem Adicional</legend>
+                <div class="grupo_formulario">
+                    <label for="mensagem">Digite sua dúvida ou detalhes do pedido:</label>
+                    <textarea id="mensagem" name="mensagem" placeholder="Escreva aqui (min. 10 caracteres)..."></textarea>
+                    <span class="mensagem-erro" id="erro-mensagem"></span>
+                </div>
+                
+                <div class="checkbox-container mt-15">
+                    <label for="receber_novidades" class="check-label">
+                        <input type="checkbox" id="receber_novidades" name="receber_novidades"> 
+                        Desejo receber promoções e novidades sobre cafés especiais.
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="botoes-form">
+                <button type="submit" class="botao btn-verde" id="btn-enviar" disabled>Enviar Pedido</button>
+                <button type="reset" class="botao btn-marrom" id="btn-limpar">Limpar Formulário</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="rodape">
+        <p>Projeto de Programação Web - Página de contato</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

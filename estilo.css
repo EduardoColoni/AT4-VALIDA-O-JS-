@@ -1,0 +1,494 @@
+/* Reset básico e Box-sizing para facilitar layouts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    color: #4e342e; /* Marrom escuro para texto */
+    background-color: #f1ebd9; /* Fundo creme/bege claro */
+    font-size: 17px;
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: 1fr minmax(auto, 1100px) 1fr;
+    grid-template-rows: auto auto 1fr auto; /* Header, Banner, Conteudo, Footer */
+    min-height: 100vh;
+}
+
+/* ==================== CABEÇALHO E MENU ==================== */
+#cabecalho {
+    background-color: #3e2723; /* Marrom café forte */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 10px;
+    grid-column: 1 / 4;
+    grid-row: 1 / 2;
+    border-bottom: 5px solid #2e7d32; /* Detalhe verde folha */
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 25px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.menu a:hover, .menu a.ativo {
+    background-color: #2e7d32; /* Verde folha */
+    border-color: #4caf50;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* ==================== BANNERS ==================== */
+.banner-topo {
+    grid-column: 1 / 4;
+    grid-row: 2 / 3;
+    width: 100%;
+    max-height: 300px;
+    overflow: hidden;
+    background-color: #2b170f;
+}
+
+.img-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem preencha o espaço bonito */
+    display: block;
+}
+
+/* ==================== CONTEÚDO PRINCIPAL ==================== */
+#conteudo {
+    background-color: #ffffff;
+    padding: 40px;
+    margin: 30px 15px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(62, 39, 35, 0.1); /* Sombra elegante */
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+    min-width: 0;
+}
+
+h2 {
+    color: #2e7d32; /* Verde */
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    border-bottom: 2px dashed #d7ccc8;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #4e342e; /* Marrom escuro */
+    font-size: 22px;
+    margin: 30px 0 15px 0;
+    border-left: 4px solid #2e7d32;
+    padding-left: 10px;
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.caixa-resumo {
+    background-color: #e8f5e9; /* Fundo verde clarinho */
+    border-left: 5px solid #2e7d32;
+    padding: 15px 20px;
+    margin-top: 30px;
+    border-radius: 0 8px 8px 0;
+    color: #1b5e20;
+}
+
+.caixa-resumo p {
+    margin: 0;
+    text-align: left;
+}
+
+/* ==================== IMAGENS ==================== */
+.img_cafe {
+    width: 350px;
+    height: auto;
+    float: left;
+    margin: 0 25px 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.img_cafe:hover {
+    transform: scale(1.02);
+}
+
+.imagem-destaque-centro {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.img-fluida {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.comparacao-imagens {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.card-imagem {
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+
+.card-imagem p {
+    text-align: center;
+    font-weight: bold;
+    color: #5d4037;
+    margin-top: 10px;
+    background-color: #efebe9;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.clear {
+    clear: both;
+}
+
+/* ==================== COLUNAS ==================== */
+.colunas {
+    column-count: 2;
+    column-gap: 30px;
+}
+
+/* ==================== TABELAS ==================== */
+.tabela-responsiva {
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    background-color: #ffffff;
+    border-collapse: collapse;
+    min-width: 600px; /* Garante que a tabela não esprema muito */
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #d7ccc8;
+    text-align: center;
+}
+
+th {
+    background-color: #5d4037; /* Marrom médio */
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.th-titulo {
+    background-color: #3e2723; /* Marrom mais escuro */
+    font-size: 16px;
+}
+
+tr:nth-child(even) td {
+    background-color: #f5f5f5;
+}
+
+tr:hover td {
+    background-color: #e8f5e9; /* Hover verde claro na linha */
+}
+
+.td-destaque {
+    font-weight: bold;
+    color: #2e7d32;
+    background-color: #f1f8e9 !important;
+}
+
+/* ==================== LISTAS ==================== */
+.listas-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.lista-box {
+    flex: 1;
+    min-width: 280px;
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #5d4037;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.lista-box h3 {
+    margin-top: 0;
+    border: none;
+    padding: 0;
+    text-align: center;
+}
+
+ul, ol {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+    color: #4e342e;
+}
+
+/* ==================== FORMULÁRIO ==================== */
+#aviso_contato {
+    color: #1b5e20;
+    background-color: #e8f5e9;
+    border: 1px dashed #4caf50;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+fieldset {
+    border: 1px solid #d7ccc8;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fafafa;
+}
+
+legend {
+    color: #ffffff;
+    background-color: #5d4037;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.linha-form {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.grupo_formulario {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 250px;
+}
+
+label {
+    font-weight: 600;
+    color: #4e342e;
+}
+
+/* Atualizado para pegar Select e Input Tel */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    font-size: 16px;
+    padding: 10px 15px;
+    border: 1px solid #bcaaa4;
+    border-radius: 6px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.opcoes-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-label, .check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.mt-15 {
+    margin-top: 15px;
+}
+
+/* ==================== CLASSES VALIDAÇÃO JS ==================== */
+.sucesso {
+    border-color: #2e7d32 !important;
+    background-color: #f1f8e9 !important;
+}
+
+.erro {
+    border-color: #c62828 !important;
+    background-color: #ffebee !important;
+}
+
+.mensagem-erro {
+    color: #c62828;
+    font-size: 14px;
+    margin-top: -2px;
+    font-weight: bold;
+    display: none;
+}
+
+/* Botões do Form */
+.botoes-form {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.botao {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.botao:disabled {
+    background-color: #bcaaa4;
+    color: #f5f5f5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-verde {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.btn-verde:hover:not(:disabled) {
+    background-color: #1b5e20;
+    box-shadow: 0 4px 8px rgba(27, 94, 32, 0.3);
+}
+
+.btn-marrom {
+    background-color: #8d6e63;
+    color: #ffffff;
+}
+
+.btn-marrom:hover:not(:disabled) {
+    background-color: #5d4037;
+    box-shadow: 0 4px 8px rgba(93, 64, 55, 0.3);
+}
+
+/* ==================== RODAPÉ ==================== */
+#rodape {
+    background-color: #3e2723;
+    color: #d7ccc8;
+    text-align: center;
+    padding: 20px;
+    grid-column: 1 / 4;
+    grid-row: 4 / 5;
+    border-top: 3px solid #2e7d32;
+}
+
+/* ==================== RESPONSIVIDADE (Celulares e Tablets) ==================== */
+@media only screen and (max-width: 800px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    #conteudo {
+        grid-column: 1 / 2;
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .banner-topo {
+        max-height: 150px;
+    }
+
+    .img_cafe {
+        width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+    }
+
+    .colunas {
+        column-count: 1;
+    }
+
+    .comparacao-imagens {
+        flex-direction: column;
+    }
+
+    .card-imagem {
+        max-width: 100%;
+    }
+
+    .botoes-form {
+        flex-direction: column;
+    }
+
+    .botao {
+        width: 100%;
+    }
+}
